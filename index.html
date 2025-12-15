@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berkah Poultry - Pusat Pakan Unggas Terlengkap</title>
+    <meta name="description"
+        content="Berkah Poultry menyediakan berbagai macam pakan unggas berkualitas. Pakan ayam bangkok, bebek, konsentrat, vitamin, dan perlengkapan ternak.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fa-solid fa-feather-pointed"></i>
+                <span>Berkah Poultry</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                    <li><a href="#shop">Produk</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fa-solid fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1>Selamat Datang di Berkah Poultry</h1>
+            <p>Solusi Pakan Unggas Berkualitas untuk Peternakan Anda. <br> Menyediakan pakan ayam bangkok.</p>
+            <div class="address-badge">
+                <i class="fa-solid fa-location-dot"></i> Jl Raya Desa Kembaran, Kab. Banyumas
+            </div>
+            <a href="#shop" class="btn btn-primary">Belanja Sekarang</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">Tentang Kami</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Berkah Poultry adalah penyedia terpercaya kebutuhan pakan dan perlengkapan unggas di Banyumas.
+                        Kami berkomitmen untuk mendukung kesuksesan peternak dengan menyediakan produk berkualitas
+                        tinggi dengan harga yang kompetitif.</p>
+                    <p>Kami menyediakan berbagai jenis pakan mulai dari starter, grower, hingga finisher untuk ayam
+                        bangkok dan bebek. Selain itu, kami juga menyediakan vitamin, jamu, dan perlengkapan kandang.
+                    </p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fa-solid fa-medal"></i>
+                        <h3>Kualitas Terjamin</h3>
+                        <p>Produk pilihan dari merek terbaik.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-tags"></i>
+                        <h3>Harga Bersaing</h3>
+                        <p>Harga terbaik untuk eceran & grosir.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <h3>Siap Kirim</h3>
+                        <p>Melayani pengiriman untuk area sekitar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Katalog Produk</h2>
+
+            <!-- Category Tabs -->
+            <div class="category-tabs">
+                <button class="tab-btn active" onclick="filterProducts('all')">Semua</button>
+                <button class="tab-btn" onclick="filterProducts('A')">Pakan Bangkok (Starter-Finisher)</button>
+                <button class="tab-btn" onclick="filterProducts('B')">Pakan Bangkok (Dewasa)</button>
+
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="products-grid">
+                <!-- Products will be injected here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>Berkah Poultry</h3>
+                <p>Mitra terbaik peternak unggas.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Alamat</h3>
+                <p><i class="fa-solid fa-map-marker-alt"></i> Jl Raya Desa Kembaran, Kabupaten Banyumas</p>
+            </div>
+            <div class="footer-col">
+                <h3>Hubungi Kami</h3>
+                <p><i class="fa-brands fa-whatsapp"></i> 0857-2995-6853</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Berkah Poultry. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Keranjang Belanja</h2>
+                <button class="close-cart" onclick="toggleCart()">&times;</button>
+            </div>
+            <div id="cart-items" class="cart-items">
+                <!-- Cart items will be injected here -->
+                <p class="empty-cart-msg">Keranjang masih kosong.</p>
+            </div>
+            <div class="cart-footer">
+                <div class="total-price">Total: <span id="cart-total">Rp 0</span></div>
+                <button class="btn btn-whatsapp" onclick="checkout()">
+                    <i class="fa-brands fa-whatsapp"></i> Checkout via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
